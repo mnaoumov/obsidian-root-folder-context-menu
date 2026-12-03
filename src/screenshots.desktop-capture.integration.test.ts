@@ -226,7 +226,7 @@ async function rightClickBelowTheFiles(): Promise<MenuProbe> {
       const menu = document.body.querySelector('.menu');
       return {
         hasMenu: Boolean(menu),
-        items: [...menu?.querySelectorAll('.menu-item-title') ?? []].map((item) => item.textContent)
+        items: [...(menu?.querySelectorAll('.menu-item-title') ?? [])].map((item) => item.textContent)
       };
     },
     vaultPath: vaultPath()
