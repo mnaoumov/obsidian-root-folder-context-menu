@@ -24,7 +24,9 @@
     "unvalidated",
     "wdio",
     "wikilink",
-    "wikilinks"
+    "wikilinks",
+    "edgedriver",
+    "geckodriver"
   ],
   "ignoreWords": [],
   "import": [],
