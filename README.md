@@ -2,77 +2,83 @@
 
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/mnaoumov) [![GitHub release](https://img.shields.io/github/v/release/mnaoumov/obsidian-root-folder-context-menu)](https://github.com/mnaoumov/obsidian-root-folder-context-menu/releases) [![Obsidian downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fobsidianmd%2Fobsidian-releases%2Fmaster%2Fcommunity-plugin-stats.json&query=%24%5B%27root-folder-context-menu%27%5D.downloads&label=Obsidian%20downloads)](https://community.obsidian.md/plugins/root-folder-context-menu) [![Minimum Obsidian version](https://img.shields.io/github/manifest-json/minAppVersion/mnaoumov/obsidian-root-folder-context-menu?label=Obsidian)](https://github.com/mnaoumov/obsidian-root-folder-context-menu/blob/main/manifest.json) [![Coverage: 100%](https://img.shields.io/badge/coverage-100%25-brightgreen)](https://github.com/mnaoumov/obsidian-root-folder-context-menu)
 
-Every folder in [Obsidian](https://obsidian.md/)'s File Explorer has a full right-click menu — every folder except the one you use most. The **vault root** and the **empty area** below the file list get only a short menu of their own, missing most of what a folder row offers, so acting on the top level means picking some other folder and moving things afterwards, or reaching for the ribbon.
+Gives the vault root and the empty area below your files in [Obsidian](https://obsidian.md/)'s File Explorer the same right-click menu every other folder has.
 
-This plugin gives both spots the same context menu any other folder gets, minus the entries that cannot apply to the vault itself.
+<!-- markdownlint-disable MD033 -->
+
+<a href="https://github.com/mnaoumov/obsidian-root-folder-context-menu/blob/HEAD/images/films/new-note-at-root.mp4"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/mnaoumov/obsidian-root-folder-context-menu/HEAD/images/films/new-note-at-root.png"><img src="images/films/new-note-at-root.gif" alt="Right-clicking below the files opens a folder's menu for the vault root, and New note creates a note at the top of the vault" width="600"></picture></a>
+
+<!-- markdownlint-enable MD033 -->
+
+- The vault-name row gets the full folder menu: **New note**, **New folder**, **New canvas**, **Set as attachment folder** and the rest.
+- The empty area below the last file opens that same menu, so there is no row to aim at.
+- Entries that cannot apply to the vault itself, such as **Rename** and **Delete**, are left out.
+- Works on desktop and mobile, with nothing to configure.
+
+## Quick start
+
+1. Install the plugin from [the official Community Plugins repository](https://community.obsidian.md/plugins/root-folder-context-menu) and enable it.
+2. Right-click the empty area below your files in the File Explorer, or long-press it on mobile.
+3. Pick **New note**: the note lands at the top of the vault.
+
+The documentation is a demo vault, with a sample folder to create things next to. You can open it by:
+
+1. [Browsing it online](https://mnaoumov.dev/obsidian-root-folder-context-menu/), with nothing installed.
+2. Running the `Root Folder Context Menu: Open demo vault` command, on desktop.
+3. Downloading `root-folder-context-menu-demo-vault.zip` from the [Releases](https://github.com/mnaoumov/obsidian-root-folder-context-menu/releases).
+
+## Feature tour
+
+### The vault-name row
+
+Every folder in the File Explorer has a full right-click menu, except the vault root: the vault-name row, at the bottom of the left sidebar on desktop and at the top of the left drawer on mobile, gets only a short menu of its own. Acting on the top level then means picking some other folder and moving things afterwards. With this plugin that row opens the menu any folder gets, so **New note**, **New folder**, **New canvas** and **Set as attachment folder** work on the vault root directly.
 
 <!-- markdownlint-disable MD033 -->
 
 <a href="https://github.com/mnaoumov/obsidian-root-folder-context-menu/blob/HEAD/images/screenshots/screenshot-desktop-1.png"><img src="images/screenshots/screenshot-desktop-1.png" alt="The vault root gets the same menu any folder has" width="600"></a>
 
-<details>
-<summary>More screenshots</summary>
+<!-- markdownlint-enable MD033 -->
 
-<div>
-<a href="https://github.com/mnaoumov/obsidian-root-folder-context-menu/blob/HEAD/images/screenshots/screenshot-desktop-2.png"><img src="images/screenshots/screenshot-desktop-2.png" alt="Without it: only the few entries Obsidian offers" width="600"></a>
+More: [Root folder context menu](https://mnaoumov.dev/obsidian-root-folder-context-menu/guides/root-folder-context-menu/)
+
+### The empty area
+
+The empty space below the last file in the `Files` pane opens the same menu, so you do not have to aim at the vault-name row. On mobile a long-press there does the same.
+
+<!-- markdownlint-disable MD033 -->
+
 <a href="https://github.com/mnaoumov/obsidian-root-folder-context-menu/blob/HEAD/images/screenshots/screenshot-mobile-1.png"><img src="images/screenshots/screenshot-mobile-1.png" alt="Long-press below your files: the root gets a folder's menu" width="270"></a>
-<a href="https://github.com/mnaoumov/obsidian-root-folder-context-menu/blob/HEAD/images/screenshots/screenshot-mobile-2.png"><img src="images/screenshots/screenshot-mobile-2.png" alt="Without it: only the few entries Obsidian offers" width="270"></a>
-</div>
-
-</details>
 
 <!-- markdownlint-enable MD033 -->
 
-## Demo vault
+More: [Empty area context menu](https://mnaoumov.dev/obsidian-root-folder-context-menu/guides/empty-area-context-menu/)
 
-**The documentation is a demo vault.** Each feature has a note that explains what it does and why you would want it, with a sample folder to create things next to.
+### What is left out
 
-**[Start reading here](<./demo-vault/00 Start.md>)** — it is plain markdown, so it works on `GitHub` with nothing installed.
+Entries that make no sense for the vault itself are removed: **Rename**, **Delete**, **Move folder to...**, **Make a copy** and **Search in folder**. Without the plugin, Obsidian offers only a few entries there.
 
-A copy of the vault ships with every release. You can access it via any of the following:
+<!-- markdownlint-disable MD033 -->
 
-1. Running the `Root Folder Context Menu: Open demo vault` command, on desktop. The command is not available on mobile, so use the next option there.
-2. Downloading `root-folder-context-menu-demo-vault.zip` from the [Releases](https://github.com/mnaoumov/obsidian-root-folder-context-menu/releases). It unzips into a single `root-folder-context-menu-demo-vault-<version>` folder.
-3. Browsing its source in [`demo-vault/`](./demo-vault/README.md) in this repository.
+<a href="https://github.com/mnaoumov/obsidian-root-folder-context-menu/blob/HEAD/images/screenshots/screenshot-desktop-2.png"><img src="images/screenshots/screenshot-desktop-2.png" alt="Without it: only the few entries Obsidian offers" width="600"></a>
 
-## What it does
+<!-- markdownlint-enable MD033 -->
 
-- **The vault-name row** — at the very bottom of the left sidebar on desktop, at the top of the left drawer on mobile — gets the full folder menu: **New note**, **New folder**, **New canvas**, **Set as attachment folder**, and the rest. [01 Root folder context menu](<./demo-vault/01 Root folder context menu.md>)
-- **The empty area** below the last file in the `Files` pane opens that same menu, so you do not have to aim at the vault-name row. [02 Empty area context menu](<./demo-vault/02 Empty area context menu.md>)
+More: [Root folder context menu](https://mnaoumov.dev/obsidian-root-folder-context-menu/guides/root-folder-context-menu/)
 
-Entries that make no sense for the vault itself — **Rename**, **Delete**, **Move folder to...**, **Make a copy**, **Search in folder** — are removed. There is nothing to configure.
+## Documentation
+
+- [Documentation](https://mnaoumov.dev/obsidian-root-folder-context-menu/): the demo vault as a website, one guide per feature.
+- [Root folder context menu](https://mnaoumov.dev/obsidian-root-folder-context-menu/guides/root-folder-context-menu/) and [Empty area context menu](https://mnaoumov.dev/obsidian-root-folder-context-menu/guides/empty-area-context-menu/): the two places the menu opens.
+- [Debugging](https://mnaoumov.dev/obsidian-lib/guides/debugging/): debug messages for this plugin (id: `root-folder-context-menu`) are hidden by default.
+- [Changelog](https://github.com/mnaoumov/obsidian-root-folder-context-menu/blob/HEAD/CHANGELOG.md)
+- [Contributing](https://github.com/mnaoumov/obsidian-root-folder-context-menu/blob/HEAD/CONTRIBUTING.md)
+- [Beta versions](https://github.com/mnaoumov/obsidian-root-folder-context-menu/releases): install the latest beta with [BRAT](https://community.obsidian.md/plugins/obsidian42-brat), by clicking [Install via BRAT](https://intradeus.github.io/http-protocol-redirector?r=obsidian://brat?plugin=https://github.com/mnaoumov/obsidian-root-folder-context-menu).
 
 ## See also
 
 [My other Obsidian resources](https://mnaoumov.dev/obsidian/)
 
 No similar plugin was found when this was last searched for, on 2026-11-21.
-
-## Installation
-
-The plugin is available in [the official Community Plugins repository](https://community.obsidian.md/plugins/root-folder-context-menu).
-
-### Beta versions
-
-To install the latest beta release of this plugin (regardless if it is available in [the official Community Plugins repository](https://community.obsidian.md) or not), follow these steps:
-
-1. Ensure you have the [BRAT plugin](https://community.obsidian.md/plugins/obsidian42-brat) installed and enabled.
-2. Click [Install via BRAT](https://intradeus.github.io/http-protocol-redirector?r=obsidian://brat?plugin=https://github.com/mnaoumov/obsidian-root-folder-context-menu).
-3. An Obsidian pop-up window should appear. In the window, click the `Add plugin` button once and wait a few seconds for the plugin to install.
-
-## Debugging
-
-By default, debug messages for this plugin (id: `root-folder-context-menu`) are hidden.
-
-If you need to enable them, refer to the [documentation](https://mnaoumov.dev/obsidian-lib/guides/debugging/).
-
-## Changelog
-
-All notable changes to this project will be documented in the [CHANGELOG](./CHANGELOG.md).
-
-## Contributing
-
-Contributions are welcome — see [CONTRIBUTING](./CONTRIBUTING.md) to get set up.
 
 ## Support
 
