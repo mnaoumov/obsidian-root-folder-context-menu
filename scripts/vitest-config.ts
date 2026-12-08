@@ -14,7 +14,22 @@ import { defineObsidianPluginVitestConfig } from '@mnaoumov/obsidian-dev-toolkit
  * run does. Folding them into the standard projects would rewrite the PNGs on
  * every run and dirty the tree mid-release.
  */
-const DESKTOP_CAPTURE_TEST_FILES = 'src/**/*.desktop-capture.integration.test.ts';
+const DESKTOP_CAPTURE_TEST_FILES = 'src/screenshots.desktop-capture.integration.test.ts';
+/**
+ * The README's demo films, which write PNG frames into `demo-films/` for `encode-demo-films`
+ * (`npm run capture:films`).
+ *
+ * They share the `*.desktop-capture.` suffix with the desktop store shots, so each of the two desktop
+ * capture projects names its files: refreshing the screenshots must not re-record the film, and the other
+ * way round.
+ */
+const FILMS_CAPTURE_DESKTOP_TEST_FILES = 'src/captures/*.desktop-capture.integration.test.ts';
+
+/**
+ * A film drives several steps and settles between frames, well past the desktop project's 30s default.
+ */
+const CAPTURE_TIMEOUT_IN_MILLISECONDS = 600_000;
+
 const ANDROID_CAPTURE_TEST_FILES = 'src/**/*.android-capture.integration.test.ts';
 
 /**
@@ -74,6 +89,15 @@ export const config = defineObsidianPluginVitestConfig({
           ...context.desktop,
           include: [DESKTOP_CAPTURE_TEST_FILES],
           name: 'capture-screenshots:desktop'
+        }
+      },
+      {
+        test: {
+          ...context.desktop,
+          hookTimeout: CAPTURE_TIMEOUT_IN_MILLISECONDS,
+          include: [FILMS_CAPTURE_DESKTOP_TEST_FILES],
+          name: 'capture-films:desktop',
+          testTimeout: CAPTURE_TIMEOUT_IN_MILLISECONDS
         }
       },
       {
