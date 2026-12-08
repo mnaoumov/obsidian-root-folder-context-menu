@@ -110,12 +110,13 @@ beforeAll(async () => {
   await vault.syncToDevice();
 
   await evalInObsidian({
-    async callback({ app, fontSizeInPixels }) {
+    async callback({ app, fontSizeInPixels, lib: { useVaultConfig } }) {
       const SETTLE_DELAY_IN_MILLISECONDS = 1000;
 
       app.changeTheme('obsidian');
 
-      app.vault.setConfig('baseFontSize', fontSizeInPixels);
+      // The capture vault is thrown away after the run, so the override is never restored.
+      await useVaultConfig({ values: { baseFontSize: fontSizeInPixels } });
       app.updateFontSize();
 
       await sleep(SETTLE_DELAY_IN_MILLISECONDS);
