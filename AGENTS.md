@@ -30,6 +30,7 @@ Filing from the CLI or the API (`gh issue create --body`, or an AI agent filing 
 | Coverage          | `npm run test:coverage`    |
 | Integration tests | `npm run test:integration` |
 | Branch gate       | `npm run gate`             |
+| Docs site build   | `npm run docs:build`       |
 | Commit (wizard)   | `npm run commit`           |
 
 ## Architecture
@@ -41,3 +42,8 @@ Filing from the CLI or the API (`gh issue create --body`, or an AI agent filing 
   - `root-folder-context-menu-component.ts` — `LayoutReadyComponent` that disables this plugin if File Explorer is off, then subscribes to `obsidian-lib`'s `FileExplorerRootMenuComponent` with `shouldPresentRootAsFolder: true`. The shared component owns menu interception, unsafe-root-item filtering and cross-plugin installation sharing; no File Explorer reload is needed.
     - **The root anchor is per-platform** — the shared component handles `.workspace-drawer-vault-switcher` on desktop and `.workspace-drawer-header-name` on mobile, plus the empty area below the file list. Both platforms have end-to-end suites in `plugin.desktop.integration.test.ts` / `plugin.android.integration.test.ts`.
 - **`main` field** points to `src/main.ts` (Obsidian plugin source entry; built artifact is `dist/build/main.js`, not published to `npm`).
+
+## The documentation site
+
+- **`https://mnaoumov.dev/obsidian-root-folder-context-menu/` is the demo vault, built by `npm run docs:build`** (`@mnaoumov/obsidian-dev-toolkit`'s `buildPluginDocsSite`, configured in `scripts/docs-site-config.ts`). `00 Start.md` is the index and every other root note a guide page, so the README's `More:` and Documentation links point at `guides/<slug>/`, the slug being the note name without its number. Rename a note and those links break.
+- **`.github/workflows/build-pages.yml` deploys it** on a published release and on a manual dispatch from `main` (`gh workflow run build-pages.yml --ref main`). Pages takes its source from `GitHub Actions`. The build owns `docs/src/content/docs/index.md`, `guides/`, `vault/`, `docs/public/vault-files/` and `docs/public/og/`, all gitignored.

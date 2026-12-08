@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Root Folder Context Menu">
+  <defs>
+    <linearGradient id="ob-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9b6bff"/>
+      <stop offset="1" stop-color="#5b2bc4"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="30" height="30" rx="7" fill="url(#ob-bg)"/>
+  <path d="M6 10.5a2 2 0 0 1 2-2h4l2 2h5a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="17" y="15" width="10" height="11" rx="1.5" fill="#fff"/>
+  <path d="M19 18.5h6M19 21h6M19 23.5h4" stroke="#5b2bc4" stroke-width="1.4" stroke-linecap="round"/>
+</svg>
