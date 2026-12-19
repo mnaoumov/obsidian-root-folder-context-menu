@@ -32,6 +32,7 @@ Filing from the CLI or the API (`gh issue create --body`, or an AI agent filing 
 | Branch gate       | `npm run gate`             |
 | Docs site build   | `npm run docs:build`       |
 | Commit (wizard)   | `npm run commit`           |
+| Release (local)   | `npm run release`          |
 
 ## Architecture
 
@@ -47,3 +48,8 @@ Filing from the CLI or the API (`gh issue create --body`, or an AI agent filing 
 
 - **`https://mnaoumov.dev/obsidian-root-folder-context-menu/` is the demo vault, built by `npm run docs:build`** (`@mnaoumov/obsidian-dev-toolkit`'s `buildPluginDocsSite`, configured in `scripts/docs-site-config.ts`). `00 Start.md` is the index and every other root note a guide page, so the README's `More:` and Documentation links point at `guides/<slug>/`, the slug being the note name without its number. Rename a note and those links break.
 - **`.github/workflows/build-pages.yml` deploys it** on a published release and on a manual dispatch from `main` (`gh workflow run build-pages.yml --ref main`). Pages takes its source from `GitHub Actions`. The build owns `docs/src/content/docs/index.md`, `guides/`, `vault/`, `docs/public/vault-files/` and `docs/public/og/`, all gitignored.
+
+## Releasing
+
+- **A release is cut on CI by `.github/workflows/release.yml`**, a `workflow_dispatch` caller of `@mnaoumov/obsidian-dev-toolkit`'s `obsidian-plugin-release.yml`: `gh workflow run release.yml -f bump=<major|minor|patch|x.y.z>`, with `-f dry-run=true` to stop after the release script's dry run. It runs the gate and the desktop integration suite (`npm run test:integration:desktop`, which downloads Obsidian on the Linux runner) on the head of `main`, pushes the tag, publishes and attests the release, and only then fast-forwards `main`. The local entry is `npm run release`; the toolkit's release preflight refuses a `version` script.
+- **The reusable-workflow pins follow the toolkit devDependency.** `release.yml` and `attest-release-assets.yml` call `obsidian-dev-toolkit` workflows at a tag, so whenever a dependency sweep floats `@mnaoumov/obsidian-dev-toolkit`, run `npx update-workflow-pins` in the same sitting: the `workflow-pin-version-mismatch` check fails otherwise.
