@@ -2,7 +2,7 @@
 
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/mnaoumov) [![GitHub release](https://img.shields.io/github/v/release/mnaoumov/obsidian-root-folder-context-menu)](https://github.com/mnaoumov/obsidian-root-folder-context-menu/releases) [![Obsidian downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fobsidianmd%2Fobsidian-releases%2Fmaster%2Fcommunity-plugin-stats.json&query=%24%5B%27root-folder-context-menu%27%5D.downloads&label=Obsidian%20downloads)](https://community.obsidian.md/plugins/root-folder-context-menu) [![Minimum Obsidian version](https://img.shields.io/github/manifest-json/minAppVersion/mnaoumov/obsidian-root-folder-context-menu?label=Obsidian)](https://github.com/mnaoumov/obsidian-root-folder-context-menu/blob/main/manifest.json) [![Coverage: 100%](https://img.shields.io/badge/coverage-100%25-brightgreen)](https://github.com/mnaoumov/obsidian-root-folder-context-menu)
 
-Gives the vault root and the empty area below your files in [Obsidian](https://obsidian.md/)'s File Explorer the same right-click menu every other folder has.
+Gives the vault root and the empty area below your files in the File Explorer the same right-click menu every other folder has.
 
 <!-- markdownlint-disable MD033 -->
 

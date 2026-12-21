@@ -1,7 +1,6 @@
 {
   "name": "root-folder-context-menu",
   "version": "1.5.1",
-  "description": "Enables context menu for vault root folder.",
   "keywords": [],
   "homepage": "https://mnaoumov.dev/obsidian-root-folder-context-menu/",
   "bugs": "https://github.com/mnaoumov/obsidian-root-folder-context-menu/issues",
