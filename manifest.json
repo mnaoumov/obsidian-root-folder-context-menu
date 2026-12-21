@@ -3,7 +3,7 @@
   "name": "Root Folder Context Menu",
   "version": "1.5.1",
   "minAppVersion": "1.14.5",
-  "description": "Enables context menu for vault root folder.",
+  "description": "Gives the vault root and the empty area below your files in the File Explorer the same right-click menu every other folder has.",
   "author": "mnaoumov",
   "authorUrl": "https://github.com/mnaoumov",
   "isDesktopOnly": false,
