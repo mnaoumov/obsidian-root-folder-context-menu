@@ -100,6 +100,8 @@ describe('Plugin', () => {
     await plugin.onload();
 
     expect(addCommandSpy).toHaveBeenCalledWith(expect.objectContaining({ id: 'report-bug' }));
+    expect(addCommandSpy).toHaveBeenCalledWith(expect.objectContaining({ id: 'request-feature' }));
+    expect(addCommandSpy).toHaveBeenCalledWith(expect.objectContaining({ id: 'start-discussion' }));
     expect(addCommandSpy).toHaveBeenCalledWith(expect.objectContaining({ id: 'open-demo-vault' }));
 
     castTo<LoadedFlagHolder>(plugin).loaded__ = true;
