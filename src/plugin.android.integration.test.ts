@@ -58,13 +58,16 @@ const PLUGIN_ONLY_ENTRIES = ['Bookmark...', 'Copy path'];
  * or deleted. Named by localization key rather than by English title, exactly as
  * the implementation does, so the assertion holds whatever locale the host runs
  * in.
+ *
+ * Each entry lists every key its title has had: Obsidian `1.16.2` moved
+ * `Make a copy` to the shared menu keys.
  */
 const FILTERED_ENTRY_KEYS = [
-  'plugins.file-explorer.action-move-folder',
-  'plugins.file-explorer.menu-opt-delete',
-  'plugins.file-explorer.menu-opt-make-copy',
-  'plugins.file-explorer.menu-opt-rename',
-  'plugins.search.menu-opt-search-in-folder'
+  ['plugins.file-explorer.action-move-folder'],
+  ['plugins.file-explorer.menu-opt-delete'],
+  ['plugins.file-explorer.menu-opt-make-copy', 'interface.menu.make-copy'],
+  ['plugins.file-explorer.menu-opt-rename'],
+  ['plugins.search.menu-opt-search-in-folder']
 ];
 
 /**
@@ -225,13 +228,20 @@ async function ensureDrawerOpen(): Promise<void> {
 /**
  * Resolves localization keys to the titles this Obsidian actually renders.
  *
- * @param keys - The localization keys to resolve.
+ * @param keys - For each title, the localization keys it has had across Obsidian versions.
  * @returns The localized titles, in the same order.
  */
-async function localizedTitles(keys: string[]): Promise<string[]> {
+async function localizedTitles(keys: string[][]): Promise<string[]> {
   return await evalInObsidian({
-    callback({ keys: localizationKeys }) {
-      return localizationKeys.map((key) => activeWindow.i18next.t(key));
+    callback({ keys: keyAlternatives }) {
+      return keyAlternatives.map((alternatives) => {
+        // A key this Obsidian version does not have resolves to itself.
+        const title = alternatives.map((key) => activeWindow.i18next.t(key)).find((candidate) => !alternatives.includes(candidate));
+        if (title === undefined) {
+          throw new Error(`No localization key resolves: ${alternatives.join(', ')}`);
+        }
+        return title;
+      });
     },
     input: { keys },
     vaultPath: vaultPath()
