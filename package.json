@@ -69,6 +69,7 @@
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@mnaoumov/obsidian-dev-toolkit": "^19.3.0",
+    "@mnaoumov/obsidian-lib": "^15.3.0",
     "@mnaoumov/typescript-dev-toolkit": "^16.1.0",
     "@mnaoumov/typescript-test-toolkit": "^1.2.0",
     "@obsidian-typings/obsidian-public-latest": "^6.66.0",
@@ -85,7 +86,7 @@
     "jsdom": "^31.3.0",
     "nano-staged": "^1.0.2",
     "obsidian": "^1.16.0",
-    "obsidian-integration-testing": "^19.0.0",
+    "obsidian-integration-testing": "^19.1.0",
     "obsidian-test-mocks": "^9.0.0",
     "satori": "^0.67.1",
     "satteri": "^0.11.7",
@@ -93,7 +94,6 @@
     "vitest": "^5.1.2"
   },
   "dependencies": {
-    "@mnaoumov/obsidian-lib": "^15.1.0",
     "@mnaoumov/typescript-lib": "^4.2.0"
   },
   "allowScripts": {
