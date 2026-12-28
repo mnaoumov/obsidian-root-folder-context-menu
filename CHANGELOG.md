@@ -1,5 +1,34 @@
 # CHANGELOG
 
+## 1.6.0
+
+This release has 1 new feature, 3 fixes and 12 documentation changes. 20 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
+
+### New
+
+- **commands:** add `Request a feature` and `Start a discussion`
+
+### Fixed
+
+- **settings:** never save the defaults over settings that could not be read
+- **notices:** keep plugin notices until read, close update notice on any button
+- **manifest:** give manifest.json and the README one description
+
+### Documentation
+
+- **agents:** say that a CI release runs both integration suites
+- add .env.example with every key of .env
+- **demo-vault:** leave the start-note welcome out of the docs site
+- rework the README into the four-audience shape
+- record the new-note-at-root demo film
+- build the documentation site from the demo vault
+- **readme:** add the missing comma to the Debugging section
+- write command names as one code span
+- say the Open demo vault command is desktop-only
+- refresh the See also prior-art search date
+- show Obsidian downloads and minimum Obsidian version badges in the README
+- **changelog:** describe the 1.1.0 and 1.2.4 changes for users
+
 ## 1.5.1
 
 This release has 1 fix and 3 documentation changes. 2 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
