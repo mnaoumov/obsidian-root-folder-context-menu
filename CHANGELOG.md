@@ -10,7 +10,7 @@ This release has 1 new feature, 3 fixes and 12 documentation changes. 20 mainten
 
 ### Fixed
 
-- **settings:** never save the defaults over settings that could not be read
+- hide `Make a copy` from the vault root's menu again on Obsidian 1.16.2, and `Duplicate` on macOS
 - **notices:** keep plugin notices until read, close update notice on any button
 - **manifest:** give manifest.json and the README one description
 
