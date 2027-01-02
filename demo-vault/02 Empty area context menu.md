@@ -6,7 +6,7 @@ The vault root is not the only spot this plugin improves. The **empty area** of 
 
 This vault is small enough that the file list may not reach the bottom of the pane, leaving nothing to right-click. The button fills it out:
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Create filler notes so the file list has some height
 ---
@@ -24,7 +24,7 @@ This is handy in a large vault: instead of scrolling back up to the vault-name r
 
 When you are done, put the vault back:
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Delete the filler notes
 ---
