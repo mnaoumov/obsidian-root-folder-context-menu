@@ -8,7 +8,7 @@ In a stock Obsidian vault, right-clicking the **vault root** in the File Explore
 
 The button opens the File Explorer and right-clicks the vault root for you:
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Right-click the vault root
 ---
@@ -36,7 +36,7 @@ Try **New note** or **New folder** - the new item lands at the top level, next t
 
 The clearest way to judge the plugin is to right-click the vault-name row twice - once without it, once with it. Turn it off:
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Turn the plugin off
 ---
@@ -47,7 +47,7 @@ Manual equivalent: toggle **`Root Folder Context Menu`** off in **Settings -> Co
 
 Right-click the vault-name row now and count the entries - Obsidian offers a couple of its own. Then turn it back on and right-click again:
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Turn the plugin back on
 ---
